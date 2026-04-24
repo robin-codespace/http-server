@@ -1,8 +1,8 @@
 package com.github.robin.codespace.config;
 
+import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
+import java.util.Scanner;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.github.robin.codespace.Exception.HttpConfigurationException;
@@ -37,19 +37,16 @@ public class ConfigManager {
      * @param pathToConfig path to the configuration file
      */
     public void loadConfig(String pathToConfig) {
-        try (FileReader reader = new FileReader(pathToConfig)) {
+        try (Scanner scanner = new Scanner(new File(pathToConfig))) {
             StringBuffer sb = new StringBuffer();
-            int i;
-            while ((i = reader.read()) != -1) {
-                sb.append((char) i);
+            while (scanner.hasNextLine()) {
+                sb.append(scanner.nextLine());
             }
             JsonNode node = Json.parse(sb.toString());
             serverConfig = Json.fromJson(node, ServerConfig.class);
 
         } catch (FileNotFoundException e) {
             throw new HttpConfigurationException("No Configuration file been found");
-        } catch (IOException e) {
-            throw new HttpConfigurationException("Failed to read configuration file");
         }
     }
 
