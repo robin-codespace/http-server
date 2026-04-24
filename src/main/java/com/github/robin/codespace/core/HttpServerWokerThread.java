@@ -26,6 +26,12 @@ public class HttpServerWokerThread extends Thread {
             inputStream = socket.getInputStream();
             outputStream = this.socket.getOutputStream();
 
+            // request.txt file content
+            byte[] buffer = new byte[1024];
+            int bytesRead = inputStream.read(buffer);
+            System.out.print(new String(buffer, 0, bytesRead));
+
+            // response.html file content
             String html = "<!DOCTYPE html><html><head><title>My First Web Page</title></head><body><h1>Hello World</h1><p>This is a simple web page.</p></body></html>";
             final String CRLF = "\r\n";
             String response = "HTTP/1.1 200 OK" + CRLF +
